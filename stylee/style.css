@@ -1,0 +1,54 @@
+*{
+    padding: 0;
+    margin: 0;
+}
+body{
+  background-color: #EEF5FD;
+}
+.fa-camera{
+  padding: 10px;
+}
+.card{
+  background: #fff7ed"
+}
+#btnOpen{
+  background-color: #7D24FD;
+  color: white;
+}
+.iconNav{
+  background-color: #7D24FD;
+  color: white;
+ 
+}
+span{
+  color: #7D24FD;
+}
+.phone{
+  background-color:#DBEAFE ;
+  color: #155DFC;
+  
+}
+.mail{
+  background-color: #EDE9FE;
+    color: #7F22FE;
+
+}
+.addr{
+  background-color: #D0FAE5;
+  color: #009966;
+
+}
+.t{
+  background: #2171FF;
+  color: white;
+
+}
+.s{
+  background: #FF9400;
+  color: white;
+
+}
+.e{
+  background: #F4083B;
+  color: white;
+}

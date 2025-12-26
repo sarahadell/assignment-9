@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>contacthub</title>
+    <link rel="stylesheet" href="./bootstarp/bootstrap.min.css" />
+    <link rel="stylesheet" href="./stylee/all.min.css" />
+    <link rel="stylesheet" href="./stylee/style.css" />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary mb-5 py-3">
+      <div class="container">
+        <div class="iconNav p-2 rounded-3 me-3"><i class="fa-solid fa-address-book"></i></div>
+
+        <a class="navbar-brand" href="#"> Contact <span>Hub</span>  </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+          id="setting"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <button
+                onclick="flutBoxOn()"
+                type="button"
+                class="btn btn-primary"
+                id="btnOpen"
+              >
+                + add contact
+              </button>
+            </li>
+            <li class="nav-item">
+              <button type="button" class="btn">
+                <i class="fa-solid fa-bell text-muted"></i>
+              </button>
+            </li>
+            <li class="nav-item">
+              <button type="button" class="btn">
+                <i class="fa-solid fa-gear text-muted"></i>
+              </button>
+            </li>
+            <li class="nav-item">
+              <img src="" alt="" />
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="allInfo">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4 col-12 d-flex border rounded-4 shadow p-4">
+            <div class="icon pt-3 px-3 my-3 rounded-4 t">
+              <i class="fa-solid fa-users"></i>
+            </div>
+            <div class="text-muted p-2"><p>total</p>
+            <h5>0</h5></div>
+          </div>
+          <div class="col-md-4 col-12 d-flex border rounded-4 shadow p-4">
+            <div class="icon pt-3 px-3 my-3 rounded-4 s">
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <div class="text-muted p-2"> 
+              <p >favourite</p>
+              <h5>0</h5>
+            </div>
+          </div>
+          <div class="col-md-4 col-12 d-flex border rounded-4 shadow p-4">
+            <div class="icon pt-3 px-3 my-3 rounded-4 e">
+              <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <div class="text-muted p-2"><p>emergancy</p>
+            <h5>0</h5></div>
+          </div>
+        </div>
+      </div>
+      <div class="container py-4">
+        <div class="row g-4">
+          <!-- LEFT  -->
+          <div class="col-lg-8">
+            <h2 class="fw-bold">All Contacts</h2>
+            <p class="text-muted">Manage and organize your 0 contacts</p>
+
+            <!-- Search -->
+            <div class="position-relative mb-4">
+              <i class="fa fa-search search-icon"></i>
+              <input
+                oninput="searchBar()"
+                id="consearch"
+                type="text"
+                class="form-control search-input"
+                placeholder="Search by name, phone, or email..."
+              />
+            </div>
+
+            <!-- Empty  -->
+            <div class="row empty-box" id="cardData">
+              <div class="bg-light rounded-circle">
+                <i class="fa-solid fa-user text-secondary"></i>
+              </div>
+              <h6 class="mb-1">No contacts found</h6>
+              <small>Click "Add Contact" to get started</small>
+            </div>
+          </div>
+
+          <!-- RIGHT  -->
+          <div class="col-lg-4">
+            <div class="card side-card shadow-sm mb-4">
+              <div class="card-body">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="icon-box bg-warning text-white p-2">
+                    <i class="fa-solid fa-star"></i>
+                  </div>
+                  <div>
+                    <h6 class="mb-0 fw-bold">Favorites</h6>
+                    <small class="text-muted"
+                      >Quick access to starred contacts</small
+                    >
+                  </div>
+                </div>
+
+                <p class="text-muted text-center mt-4 mb-0">No favorites yet</p>
+              </div>
+            </div>
+
+            <div class="card side-card shadow-sm">
+              <div class="card-body">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="icon-box bg-danger text-white p-2">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                  </div>
+                  <div>
+                    <h6 class="mb-0 fw-bold">Emergency</h6>
+                    <small class="text-muted"
+                      >Important contacts for urgent calls</small
+                    >
+                  </div>
+                </div>
+
+                <p class="text-muted text-center mt-4 mb-0">
+                  No emergency contacts
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="row">
+        <div class="col-md-8"></div>
+      </div>
+    </div>
+
+    <!-- float -->
+    <section class="position-relative">
+      <div
+        class="container d-none position-fixed fixed-top w-50 bg-white my-2 rounded-4"
+        id="flutForm"
+      >
+        <div class="inner m-3">
+          <div class="head m-auto">Add New Contact</div>
+          <div class="ph">
+            <img src="" alt="" />
+            <button><i class="fa-solid fa-camera"></i> change photo</button>
+          </div>
+
+          <div class="mb-3">
+            <label for="conName" class="form-label">full name</label>
+            <input
+              type="text"
+              class="form-control"
+              id="conName"
+              placeholder="Enter Your Full Name"
+            />
+          </div>
+          <div class="mb-3">
+            <label for="conNumber" class="form-label">phone number </label>
+            <input
+              type="text"
+              class="form-control"
+              id="conNumber"
+              placeholder="1234577"
+            />
+          </div>
+          <div class="mb-3">
+            <label for="conMail" class="form-label">Email Address </label>
+            <input
+              type="email"
+              class="form-control"
+              id="conMail"
+              placeholder="example@intro"
+            />
+          </div>
+          <div class="mb-3">
+            <label for="conAddress" class="form-label">address</label>
+            <input
+              type="text"
+              class="form-control"
+              id="conAdress"
+              placeholder="Enter Your address"
+            />
+          </div>
+          <label for="conGroup">Group</label>
+          <select
+            class="form-select"
+            aria-label="Default select example"
+            id="conGroup"
+          >
+            <option selected>Open this select menu</option>
+            <option value="1">familly</option>
+            <option value="2">favourite</option>
+            <option value="3">friends</option>
+            <option value="4">work</option>
+            <option value="5">home</option>
+          </select>
+          <div class="mb-3">
+            <label for="conNotes" class="form-label">Example textarea</label>
+            <textarea class="form-control" id="conNotes" rows="2"></textarea>
+          </div>
+          <div class="sub">
+            <button
+              onclick="flutBoxOff()"
+              type="button"
+              class="btn btn-info btn-lg"
+              id="btnCancel"
+            >
+              cancel
+            </button>
+            <button
+              onclick="addCon()"
+              type="button"
+              class="btn btn-primary btn-lg"
+              id="btnConfirm"
+            >
+              add
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script src="./java.js"></script>
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"></script>
+  </body>
+</html>
